@@ -1,0 +1,46 @@
+{
+  "name": "liferecordor",
+  "version": "1.0.0",
+  "description": "LifeRecordor desktop app",
+  "author": "LifeRecordor",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist:win": "electron-builder --win nsis portable --publish never",
+    "dist:mac": "electron-builder --mac dmg zip --publish never"
+  },
+  "build": {
+    "appId": "com.liferecordor.desktop",
+    "productName": "LifeRecordor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "city.html",
+      "data/**/*",
+      "js/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
